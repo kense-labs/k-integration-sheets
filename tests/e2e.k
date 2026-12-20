@@ -19,5 +19,19 @@ fn main() {
     // 03: multi-letter column AA1:AB2 (4 cells)
     let r3 = integration_sheets::read_range("AA1:AB2", 4, 200, 0);
     assert(r3.ok && r3.cols == 2 && r3.rows == 2 && r3.cells == 4);
+    // diagnostic coverage
+    assert(integration_sheets::sheets_diagnostic(0) == "ok");
+    assert(integration_sheets::sheets_diagnostic(1) == "invalid_a1_range_syntax");
+    assert(integration_sheets::sheets_diagnostic(2) == "cell_count_exceeds_limit");
+    assert(integration_sheets::sheets_diagnostic(3) == "sheets_quota_exceeded_429");
+    assert(integration_sheets::sheets_diagnostic(99) == "unknown_sheets_error");
+    assert(integration_sheets::sheets_diagnostic(-1) == "unknown_sheets_error");
+    // edge coverage
+    let e4 = integration_sheets::read_range("A1", 0, 200, 0);
+    assert(!e4.ok && e4.rc == 2);
+    let e5 = integration_sheets::read_range("1A", 10, 200, 0);
+    assert(!e5.ok && e5.rc == 1);
+    let e6 = integration_sheets::read_range("A1:1B", 10, 200, 0);
+    assert(!e6.ok && e6.rc == 1);
     print("E2E OK");
 }
