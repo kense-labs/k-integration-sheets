@@ -1,6 +1,6 @@
 namespace integration_sheets;
 import std;
-import .internal.core;
+import .internal.integration_sheets_core;
 
 struct SheetRange {
     ok:              bool = false,
@@ -37,12 +37,12 @@ fn read_range(a1_range: const u8[:], max_cells: i64, http_status: i64, retry_aft
     var c1: i64 = 0; var r1: i64 = 0;
     var c2: i64 = 0; var r2: i64 = 0;
     if colon < 0 {
-        if !core::parse_cell(spec, c1, r1) {
+        if !integration_sheets_core::parse_cell(spec, c1, r1) {
             return SheetRange { ok: false, rc: 1, .. };
         }
         c2 = c1; r2 = r1;
     } else {
-        if !core::parse_cell(spec[..colon], c1, r1) || !core::parse_cell(spec[colon + 1..], c2, r2) {
+        if !integration_sheets_core::parse_cell(spec[..colon], c1, r1) || !integration_sheets_core::parse_cell(spec[colon + 1..], c2, r2) {
             return SheetRange { ok: false, rc: 1, .. };
         }
         if c2 < c1 || r2 < r1 {

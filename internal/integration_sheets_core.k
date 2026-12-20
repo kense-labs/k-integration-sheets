@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_sheets_core;
 import std;
 
 // Parse A1 ref like "A1" or "AB12" -> 1-based col & row
