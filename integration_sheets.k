@@ -30,7 +30,7 @@ fn read_range(a1_range: const u8[:], max_cells: i64, http_status: i64, retry_aft
     }
     var spec = a1_range;
     for i in a1_range.len {
-        if a1_range[i] == 33 { spec = a1_range[i + 1..]; break; } // strip "Sheet!"
+        if a1_range[i] == 33 { spec = integration_sheets_core::_k_sub(a1_range[..], i + 1, a1_range.len); break; } // strip "Sheet!"
     }
     var colon: i64 = -1;
     for i in spec.len { if spec[i] == 58 { colon = i; break; } }
@@ -42,7 +42,7 @@ fn read_range(a1_range: const u8[:], max_cells: i64, http_status: i64, retry_aft
         }
         c2 = c1; r2 = r1;
     } else {
-        if !integration_sheets_core::parse_cell(spec[..colon], c1, r1) || !integration_sheets_core::parse_cell(spec[colon + 1..], c2, r2) {
+        if !integration_sheets_core::parse_cell(integration_sheets_core::_k_sub(spec, 0, colon), c1, r1) || !integration_sheets_core::parse_cell(integration_sheets_core::_k_sub(spec, colon + 1, spec.len), c2, r2) {
             return SheetRange { ok: false, rc: 1, .. };
         }
         if c2 < c1 || r2 < r1 {
